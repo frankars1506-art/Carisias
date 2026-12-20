@@ -1,0 +1,22 @@
+name: Compilar
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v3
+        with:
+          gradle-version: 8.1.1
+      - run: unzip -o caricias-proyecto.zip -d proyecto
+      - run: cd proyecto && gradle build --no-daemon
+      - uses: actions/upload-artifact@v4
+        with:
+          name: caricias-mod
+          path: proyecto/build/libs/*.jar
